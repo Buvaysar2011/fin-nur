@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Халяльная рассрочка | Фин Нур</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Фин Нур — халяльная рассрочка без процентов и рибы. Фиксированная наценка по нормам исламских финансов. Онлайн-калькулятор и заявка на халяльную рассрочку."
+  />
+  <style>
+    :root {
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --accent: #22c55e;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --error: #dc2626;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, #dcfce7, transparent 55%),
+        radial-gradient(circle at bottom right, #fef9c3, transparent 55%),
+        #f9fafb;
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* HEADER */
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: conic-gradient(
+        from 160deg,
+        #16a34a,
+        #22c55e,
+        #15803d,
+        #16a34a
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-text-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-contacts {
+      text-align: right;
+      font-size: 13px;
+    }
+
+    .header-contacts .phone {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-contacts .phone span {
+      font-size: 18px;
+    }
+
+    .header-contacts .time {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-contacts {
+        text-align: left;
+      }
+    }
+
+    /* HERO + CALC */
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero {
+      padding-right: 8px;
+    }
+
+    .hero-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      background: #dcfce7;
+      border-radius: 999px;
+      font-size: 11px;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge-top span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: white;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 3vw, 32px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--primary-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      max-width: 520px;
+    }
+
+    .hero-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-list li {
+      margin-bottom: 4px;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .hero-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      max-width: 540px;
+    }
+
+    .hero-note b {
+      color: var(--primary-dark);
+    }
+
+    /* CARD / CALC */
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, #bbf7d0, transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf3;
+      color: #15803d;
+      border: 1px солид #bbf7d0;
+      white-space: nowrap;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .field-row .field {
+      flex: 1;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      padding: 5px 10px;
+      gap: 6px;
+    }
+
+    .input-wrap span.pre,
+    .input-wrap span.post {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .input-wrap input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      width: 100%;
+      padding: 4px 0;
+    }
+
+    .input-wrap input::placeholder {
+      color: #d1d5db;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.08);
+    }
+
+    .error-text {
+      font-size: 11px;
+      color: var(--error);
+      display: none;
+    }
+
+    .results {
+      border-radius: 16px;
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      color: white;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 520px) {
+      .results {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .results-main {
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      padding-right: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .results-main {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        padding-right: 0;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+      }
+    }
+
+    .results-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08ем;
+      opacity: 0.88;
+      margin-bottom: 2px;
+    }
+
+    .results-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .results-secondary {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .results-secondary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .results-secondary-label {
+      opacity: 0.9;
+    }
+
+    .results-secondary-value {
+      font-weight: 600;
+    }
+
+    .card-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-primary span.icon {
+      font-size: 16px;
+      line-height: 0;
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      max-width: 640px;
+    }
+
+    /* ABOUT */
+
+    .about-box {
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .about-box p + p {
+      margin-top: 8px;
+    }
+
+    .about-list {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+
+    .about-list li {
+      margin-bottom: 4px;
+    }
+
+    /* FORM */
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .form-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .form-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 16px 16px 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .form-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-base {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      font-size: 13px;
+      background: #f9fafb;
+      outline: none;
+    }
+
+    .input-base:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.06);
+    }
+
+    textarea.input-base {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      max-width: 260px;
+    }
+
+    .form-side {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .form-side b {
+      color: var(--primary-dark);
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 11px;
+      color: #9ca3af;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-mark">FN</div>
+      <div>
+        <div class="logo-text-main">Фин Нур</div>
+        <div class="logo-text-sub">Халяльная рассрочка без процентов</div>
+      </div>
+    </div>
+
+    <div class="header-contacts">
+      <div>Бесплатная консультация</div>
+      <a href="tel:+78000000000" class="phone">
+        <span>📞</span> +7 928 085 55 52
+      </a>
+      <div class="time">ежедневно с 09:00 до 21:00</div>
+    </div>
+  </header>
+
+  <!-- HERO + CALC -->
+  <div class="hero-layout">
+    <section class="hero">
+      <div class="hero-badge-top">
+        <span>☪️</span>
+        Решения по нормам исламских финансов
+      </div>
+      <h1>
+        Рассрочка <span>по-шариату</span> без процентов и рибы
+      </h1>
+      <div class="hero-subtitle">
+        «Фин Нур» помогает купить товары и услуги в рассрочку с фиксированной торговой
+        наценкой без классических процентных кредитов. Условия понятны заранее и
+        соответствуют принципам исламских финансов.
+      </div>
+
+      <ul class="hero-list">
+        <li>Фиксированная наценка, согласованная до сделки</li>
+        <li>Без плавающих процентов и штрафных пеней</li>
+        <li>Прозрачный график платежей на весь срок</li>
+      </ul>
+
+      <div class="hero-note">
+        <b>Важно:</b> мы не выдаём кредит в классическом понимании. Сделка
+        оформляется как купля-продажа с рассрочкой и понятной торговой
+        наценкой.
+      </div>
+    </section>
+
+    <section class="card" aria-label="Калькулятор халяльной рассрочки">
+      <div class="card-inner">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Калькулятор рассрочки</div>
+            <div class="card-subtitle">
+              Оцените размер платежа при фиксированной наценке
+            </div>
+          </div>
+          <div class="pill">Ориентировочный расчёт</div>
+        </div>
+
+        <form id="calc-form" autocomplete="off">
+          <div class="calc-grid">
+            <div class="field">
+              <label for="amount">Стоимость товара / услуги</label>
+              <div class="input-wrap">
+                <span class="pre">₽</span>
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="300 000"
+                  min="1000"
+                  step="1000"
+                  required
+                />
+              </div>
+              <div class="error-text" data-error-for="amount">
+                Введите сумму от 1 000 ₽
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="downpayment">Первоначальный взнос</label>
+                <div class="input-wrap">
+                  <span class="pre">₽</span>
+                  <input
+                    type="number"
+                    id="downpayment"
+                    placeholder="0"
+                    min="0"
+                    step="1000"
+                  />
+                </div>
+                <div class="error-text" data-error-for="downpayment">
+                  Взнос не может превышать стоимость товара
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="term">Срок рассрочки</label>
+                <div class="input-wrap">
+                  <input
+                    type="number"
+                    id="term"
+                    placeholder="12"
+                    min="1"
+                    max="120"
+                    required
+                  />
+                  <span class="post">мес.</span>
+                </div>
+                <div class="error-text" data-error-for="term">
+                  Укажите срок от 1 до 120 месяцев
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="markup">
+                Торговая наценка, % (фиксированная на весь срок)
+              </label>
+              <div class="input-wrap">
+                <input
+                  type="number"
+                  id="markup"
+                  placeholder="15"
+                  min="0"
+                  max="200"
+                  step="0.1"
+                  required
+                />
+                <span class="post">% от начальной стоимости</span>
+              </div>
+              <div class="error-text" data-error-for="markup">
+                Укажите наценку от 0 до 200 %
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="results">
+          <div class="results-main">
+            <div class="results-label">Ежемесячный платёж</div>
+            <div class="results-value" id="monthly-payment">0 ₽</div>
+          </div>
+          <div class="results-secondary">
+            <div class="results-secondary-row">
+              <div class="results-secondary-label">Итоговая цена по договору</div>
+              <div class="results-secondary-value" id="contract-price">
+                0 ₽
+              </div>
+            </div>
+            <div class="results-secondary-row">
+              <div class="results-secondary-label">Сумма в рассрочку</div>
+              <div class="results-secondary-value" id="deferred-amount">
+                0 ₽
+              </div>
+            </div>
+            <div class="results-secondary-row">
+              <div class="results-secondary-label">Наценка (прибыль)</div>
+              <div class="results-secondary-value" id="markup-amount">
+                0 ₽
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <button class="btn-primary" type="button" onclick="document.getElementById('request').scrollIntoView({behavior: 'smooth'})">
+            <span class="icon">📨</span>
+            Оставить заявку
+          </button>
+          <div>
+            Расчёт примерный и не является публичной офертой. Итоговые условия
+            согласуются индивидуально.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-title">О компании «Фин Нур»</div>
+    <div class="section-subtitle">
+      Мы развиваем сервис халяльной рассрочки для тех, кто хочет следовать нормам исламских
+      финансов и при этом пользоваться современными финансовыми инструментами.
+    </div>
+    <div class="about-box">
+      <p>
+        «Фин Нур» — это команда, которая выстраивает сделки по принципам честности,
+        прозрачности и справедливости. Наши решения основаны на модели купли-продажи
+        с рассрочкой и заранее понятной торговой наценкой, а не на классическом
+        процентном кредитовании.
+      </p>
+      <p>
+        Мы уделяем особое внимание тому, чтобы клиент понимал все условия:
+        стоимость товара, размер наценки, итоговую сумму договора и ежемесячный
+        платёж. Никаких скрытых комиссий и внезапных переплат.
+      </p>
+      <ul class="about-list">
+        <li><b>Халяльный подход:</b> без рибы и процентов.</li>
+        <li><b>Прозрачные условия:</b> все цифры известны до подписания договора.</li>
+        <li><b>Честное партнёрство:</b> мы заинтересованы в долгосрочных отношениях.</li>
+      </ul>
+      <p>
+        В перспективе мы планируем развивать консультации с профильными специалистами
+        по исламскому праву (фикху), чтобы усиливать соответствие наших продуктов
+        нормам шариата.
+      </p>
+    </div>
+  </section>
+
+  <!-- FORM / REQUEST -->
+  <section id="request">
+    <div class="section-title">Оставить заявку на рассрочку</div>
+    <div class="section-subtitle">
+      Заполните короткую форму, и специалист «Фин Нур» свяжется с вами для уточнения деталей,
+      подбора подходящей схемы рассрочки и ответа на вопросы.
+    </div>
+
+    <div class="form-layout">
+      <div class="form-card">
+        <div class="form-title">Краткая анкета</div>
+        <div class="form-subtitle">
+          Обязательные поля отмечены звёздочкой. Данных достаточно для первичного рассмотрения.
+        </div>
+
+        <form id="request-form" novalidate>
+          <div class="form-grid">
+            <input
+              type="text"
+              class="input-base"
+              name="name"
+              placeholder="Имя*"
+              required
+            />
+            <input
+              type="tel"
+              class="input-base"
+              name="phone"
+              placeholder="Телефон*"
+              required
+            />
+            <input
+              type="email"
+              class="input-base"
+              name="email"
+              placeholder="E-mail (по желанию)"
+            />
+            <input
+              type="text"
+              class="input-base"
+              name="amount_hint"
+              placeholder="Сумма и срок (например: 300 000 ₽ на 24 мес.)"
+            />
+            <textarea
+              class="input-base"
+              name="comment"
+              placeholder="Комментарий: какой товар/услуга, город, дополнительные детали"
+            ></textarea>
+          </div>
+
+          <div class="form-footer">
+            <button class="btn-primary" type="submit">
+              <span class="icon">➡️</span>
+              Отправить заявку
+            </button>
+            <div class="form-note">
+              Нажимая на кнопку, вы подтверждаете согласие на обработку персональных
+              данных и ознакомление с условиями сервиса.
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="form-side">
+        <p><b>Как проходит процесс:</b></p>
+        <p>
+          1. Вы оставляете заявку с примерной суммой и сроком. <br />
+          2. Мы связываемся с вами, уточняем детали и объясняем условия. <br />
+          3. Формируем предложение по рассрочке с понятной наценкой и графиком платежей. <br />
+          4. После согласия оформляется договор купли-продажи с рассрочкой.
+        </p>
+        <br />
+        <p style="font-size:12px; color:#9ca3af;">
+          Информация на сайте не является публичной офертой. Конкретные условия зависят от
+          товара/услуги, региона, суммы и результатов проверки данных.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Фин Нур. Халяльная рассрочка.</div>
+    <div>Политика конфиденциальности · Пользовательское соглашение</div>
+  </footer>
+</div>
+
+<script>
+  // Форматирование денег
+  function formatMoney(value) {
+    if (!isFinite(value)) return "0 ₽";
+    const rounded = Math.round(value);
+    return (
+      rounded
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"
+    );
+  }
+
+  function calcHalal() {
+    const amountInput = document.getElementById("amount");
+    const downInput = document.getElementById("downpayment");
+    const termInput = document.getElementById("term");
+    const markupInput = document.getElementById("markup");
+
+    const amount = Number(amountInput.value) || 0;
+    const down = Number(downInput.value) || 0;
+    const term = Number(termInput.value) || 0;
+    const markupPercent = Number(markupInput.value) || 0;
+
+    // Сброс ошибок
+    document
+      .querySelectorAll(".error-text")
+      .forEach((el) => (el.style.display = "none"));
+
+    let hasError = false;
+
+    if (amount < 1000) {
+      document.querySelector('[data-error-for="amount"]').style.display =
+        "block";
+      hasError = true;
+    }
+
+    if (down < 0 || down > amount) {
+      document.querySelector('[data-error-for="downpayment"]').style.display =
+        "block";
+      hasError = true;
+    }
+
+    if (term < 1 || term > 120) {
+      document.querySelector('[data-error-for="term"]').style.display = "block";
+      hasError = true;
+    }
+
+    if (markupPercent < 0 || markupPercent > 200) {
+      document.querySelector('[data-error-for="markup"]').style.display =
+        "block";
+      hasError = true;
+    }
+
+    if (hasError) {
+      document.getElementById("monthly-payment").textContent = "0 ₽";
+      document.getElementById("contract-price").textContent = "0 ₽";
+      document.getElementById("deferred-amount").textContent = "0 ₽";
+      document.getElementById("markup-amount").textContent = "0 ₽";
+      return;
+    }
+
+    // Халяльная логика: товар + фиксированная наценка, без процентов
+    const markupAmount = (amount * markupPercent) / 100;
+    const contractPrice = amount + markupAmount;
+    const deferredAmount = contractPrice - down;
+
+    if (deferredAmount <= 0) {
+      document.getElementById("monthly-payment").textContent = "0 ₽";
+      document.getElementById("contract-price").textContent =
+        formatMoney(contractPrice);
+      document.getElementById("deferred-amount").textContent = "0 ₽";
+      document.getElementById("markup-amount").textContent =
+        formatMoney(markupAmount);
+      return;
+    }
+
+    const monthlyPayment = deferredAmount / term;
+
+    document.getElementById("monthly-payment").textContent =
+      formatMoney(monthlyPayment);
+    document.getElementById("contract-price").textContent =
+      formatMoney(contractPrice);
+    document.getElementById("deferred-amount").textContent =
+      formatMoney(deferredAmount);
+    document.getElementById("markup-amount").textContent =
+      formatMoney(markupAmount);
+  }
+
+  // Пересчёт при вводе
+  ["amount", "downpayment", "term", "markup"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", calcHalal);
+    }
+  });
+
+  // Стартовые значения калькулятора
+  document.getElementById("amount").value = 300000;
+  document.getElementById("term").value = 12;
+  document.getElementById("markup").value = 15;
+  calcHalal();
+
+  // Отправка формы заявки (пока просто сообщение)
+  document.getElementById("request-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = this.name.value.trim();
+    const phone = this.phone.value.trim();
+
+    if (!name || !phone) {
+      alert("Пожалуйста, заполните имя и телефон.");
+      return;
+    }
+
+    alert("Спасибо! Ваша заявка отправлена. Специалист «Фин Нур» свяжется с вами.");
+    this.reset();
+  });
+</script>
+</body>
+</html>
